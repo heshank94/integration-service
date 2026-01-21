@@ -1,3 +1,31 @@
+server:
+  port: 8082
+
 spring:
   application:
     name: integration-service
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: https://keycloak.dl.calcey.com/realms/${realm.name}/protocol/openid-connect/certs
+
+realm:
+  name: dreamlink
+
+security:
+  token:
+    secret: 5CQdJk9Lfw'{(M8dNV|!$6us5I_lHb&C
+
+camunda:
+  client:
+    rest-address: http://host.docker.internal:8088
+    request-timeout: 30s
+
+crm:
+  backend:
+    url: http://dreamlink.localhost:8000
+field-officer:
+  backend:
+    url: http://localhost:8085
